@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About TripWise — Smart Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header id="navbar-mount"></header>
+
+  <main class="page-main">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">About TripWise</span>
+        <h1>Plan Smarter. Travel Better.</h1>
+        <p>Built as a Web Technology mini-project combining clean vanilla JavaScript architecture, REST APIs, and PostgreSQL.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card card-body">
+            <h3>Platform Mission</h3>
+            <p style="color:var(--muted-grey);">
+              Travellers often juggle separate sites for destination research, day-by-day planning, hotel comparisons, and trip budgets.
+              TripWise unifies discovery, rule-based itinerary generation, explainable stay matching, interactive Leaflet maps, and live Chart.js budget tracking in one calm workspace.
+            </p>
+            <h4>Transparent Demonstration Notice</h4>
+            <p style="color:var(--muted-grey);margin-bottom:0;">
+              All hotel availability counts, nightly tariffs, ratings, and simulated bookings stored in PostgreSQL are demonstration datasets designed for academic evaluation.
+              No live payments or external hotel reservations are performed.
+            </p>
+          </article>
+
+          <article class="card card-body">
+            <h3>Technical Architecture</h3>
+            <ul style="padding-left:18px;color:var(--muted-grey);display:flex;flex-direction:column;gap:8px;margin-bottom:0;">
+              <li><strong>Frontend:</strong> Semantic HTML5, modular CSS3, Vanilla ES6+ JavaScript, Fetch API, Leaflet.js, Chart.js, Lucide Icons.</li>
+              <li><strong>Backend:</strong> Node.js, Express.js REST API, bcrypt password hashing, JWT cookie &amp; header authentication.</li>
+              <li><strong>Database:</strong> Normalized 13-table PostgreSQL schema with ACID transactions for simulated room booking safety.</li>
+              <li><strong>Algorithms:</strong> Deterministic rule-based itinerary scheduler &amp; weighted 4-factor Hotel Match Score.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-mount"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

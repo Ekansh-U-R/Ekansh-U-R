@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Trip Planner — TripWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</head>
+<body>
+  <header id="navbar-mount"></header>
+
+  <main class="page-main">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Rule-Based Itinerary Builder</span>
+        <h1>Smart Trip Planner</h1>
+        <p>Configure your dates, budget, travel style, and interests to generate a customizable day-wise itinerary backed by PostgreSQL attraction data.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="planner-layout">
+          <!-- Trip Configuration Form -->
+          <aside class="card card-body">
+            <h3 style="margin-bottom:14px;">Trip Preferences</h3>
+            <form id="planner-form">
+              <div class="form-group">
+                <label class="form-label" for="plan-title">Trip Title</label>
+                <input type="text" id="plan-title" class="form-control" placeholder="e.g., Coorg Monsoon Escape" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="plan-destination">Destination</label>
+                <select id="plan-destination" class="form-control" required></select>
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="plan-start">Start Date</label>
+                  <input type="date" id="plan-start" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="plan-end">End Date</label>
+                  <input type="date" id="plan-end" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="plan-travellers">Travellers</label>
+                  <input type="number" id="plan-travellers" class="form-control" min="1" max="30" value="2" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="plan-budget">Total Budget (₹)</label>
+                  <input type="number" id="plan-budget" class="form-control" min="1000" step="500" value="18000" required />
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="plan-style">Travel Style</label>
+                  <select id="plan-style" class="form-control">
+                    <option value="Budget">Budget</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Luxury">Luxury</option>
+                    <option value="Family">Family</option>
+                    <option value="Romantic">Romantic</option>
+                    <option value="Relaxation">Relaxation</option>
+                    <option value="Cultural exploration" selected>Cultural exploration</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="plan-pace">Activity Pace</label>
+                  <select id="plan-pace" class="form-control">
+                    <option value="relaxed">Relaxed (2/day)</option>
+                    <option value="moderate" selected>Moderate (3/day)</option>
+                    <option value="packed">Packed (4/day)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Travel Interests</label>
+                <div id="plan-interest-chips" class="chip-group">
+                  <button type="button" class="chip active" data-interest="Nature">Nature</button>
+                  <button type="button" class="chip active" data-interest="Culture">Culture</button>
+                  <button type="button" class="chip" data-interest="Adventure">Adventure</button>
+                  <button type="button" class="chip" data-interest="Beach">Beach</button>
+                  <button type="button" class="chip" data-interest="Food">Food</button>
+                  <button type="button" class="chip" data-interest="Shopping">Shopping</button>
+                  <button type="button" class="chip" data-interest="Relaxation">Relaxation</button>
+                  <button type="button" class="chip" data-interest="Historical places">Historical places</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
+                <button type="submit" id="generate-itinerary-btn" class="btn btn-primary">
+                  <i data-lucide="wand-2" style="width:17px;height:17px;"></i>
+                  Generate Itinerary
+                </button>
+                <button type="button" id="save-trip-btn" class="btn btn-gold" disabled>
+                  <i data-lucide="bookmark-check" style="width:17px;height:17px;"></i>
+                  Save Trip &amp; Itinerary
+                </button>
+                <a id="planner-budget-link" href="budget.html" class="btn btn-outline">
+                  <i data-lucide="pie-chart" style="width:17px;height:17px;"></i>
+                  Optimize Budget
+                </a>
+              </div>
+              <p class="form-hint" style="margin-top:10px;">
+                Recommendations are generated deterministically from our rule-based interest, duration, and budget scheduler.
+              </p>
+            </form>
+          </aside>
+
+          <!-- Itinerary Timeline & Interactive Map -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div class="card card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div>
+                  <h2 id="itinerary-heading" style="margin-bottom:4px;">Your Day-Wise Itinerary</h2>
+                  <p id="itinerary-meta" style="color:var(--muted-grey);font-size:0.9rem;margin:0;">Select preferences and click Generate Itinerary.</p>
+                </div>
+                <button type="button" id="open-add-activity-btn" class="btn btn-sm btn-outline" disabled>
+                  <i data-lucide="plus" style="width:15px;height:15px;"></i> Add Custom Activity
+                </button>
+              </div>
+
+              <div id="itinerary-timeline-container">
+                <div class="empty-state">
+                  <i data-lucide="compass" style="width:40px;height:40px;color:var(--travel-teal);margin:0 auto 10px;"></i>
+                  <h4>No Itinerary Generated Yet</h4>
+                  <p>Pick a destination, choose your dates and interests on the left, then click <strong>Generate Itinerary</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-body">
+              <h3 style="margin-bottom:6px;">Itinerary Route &amp; Stops Map</h3>
+              <p style="color:var(--muted-grey);font-size:0.86rem;margin-bottom:12px;">
+                Suggested stop order plotted across OpenStreetMap tiles (straight-line sequence preview, not turn-by-turn navigation).
+              </p>
+              <div id="planner-map" class="map-box"></div>
+              <div class="map-legend">
+                <span><span class="legend-dot" style="background:#287C70;"></span>Itinerary Stops</span>
+                <span><span class="legend-dot" style="background:#E8B978;"></span>Nearby Demo Hotels</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Activity Modal -->
+  <div id="activity-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="activity-modal-title" style="margin:0;">Add Activity</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('activity-modal')">Close</button>
+      </div>
+      <form id="activity-modal-form">
+        <input type="hidden" id="act-index" />
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="act-day">Day Number</label>
+            <input type="number" id="act-day" class="form-control" min="1" max="30" value="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="act-slot">Time Slot</label>
+            <select id="act-slot" class="form-control">
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="act-title">Activity Title</label>
+          <input type="text" id="act-title" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="act-desc">Description</label>
+          <textarea id="act-desc" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="act-cost">Estimated Cost (₹ per person)</label>
+            <input type="number" id="act-cost" class="form-control" min="0" value="300" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="act-duration">Duration (hours)</label>
+            <input type="number" id="act-duration" class="form-control" min="0.5" max="12" step="0.5" value="2" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="act-location">Location / Area</label>
+          <input type="text" id="act-location" class="form-control" placeholder="e.g., Central Market" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('activity-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="footer-mount"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

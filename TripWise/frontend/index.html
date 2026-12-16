@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripWise — Plan Smarter. Travel Better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="has-hero">
+  <header id="navbar-mount"></header>
+
+  <main>
+    <!-- Full-Screen Scenic Hero -->
+    <section class="hero" aria-label="Welcome to TripWise">
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i data-lucide="compass" style="width:16px;height:16px;"></i>
+          <span>Smart Travel Planner &amp; Hotel Comparison Platform</span>
+        </div>
+        <h1 class="hero-title">Your Next Adventure Starts Here.</h1>
+        <p class="hero-subtitle">
+          Discover beautiful destinations, create personalized itineraries, and plan your perfect journey within budget.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="planner.html" class="btn btn-gold btn-lg">
+            <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+            Plan My Trip
+          </a>
+          <a href="destinations.html" class="btn btn-outline-light btn-lg">
+            <i data-lucide="map" style="width:18px;height:18px;"></i>
+            Explore Destinations
+          </a>
+        </div>
+
+        <!-- Animated Search Panel -->
+        <form id="hero-search-form" class="hero-search-panel" autocomplete="off">
+          <div class="hero-search-grid">
+            <div class="search-field autocomplete-wrap">
+              <label for="hero-destination"><i data-lucide="map-pin" style="width:14px;height:14px;"></i> Destination</label>
+              <input type="text" id="hero-destination" name="destination" placeholder="Try Bali, Coorg, Mysuru, Goa..." />
+              <div id="hero-suggestions" class="autocomplete-list" role="listbox"></div>
+            </div>
+            <div class="search-field">
+              <label for="hero-checkin"><i data-lucide="calendar" style="width:14px;height:14px;"></i> Check-in</label>
+              <input type="date" id="hero-checkin" name="checkIn" />
+            </div>
+            <div class="search-field">
+              <label for="hero-checkout"><i data-lucide="calendar-check" style="width:14px;height:14px;"></i> Check-out</label>
+              <input type="date" id="hero-checkout" name="checkOut" />
+            </div>
+            <div class="search-field">
+              <label for="hero-travellers"><i data-lucide="users" style="width:14px;height:14px;"></i> Travellers</label>
+              <select id="hero-travellers" name="travellers">
+                <option value="1">1 Traveller</option>
+                <option value="2" selected>2 Travellers</option>
+                <option value="3">3 Travellers</option>
+                <option value="4">4 Travellers</option>
+                <option value="6">6 Travellers</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i data-lucide="search" style="width:18px;height:18px;"></i>
+              Explore
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- A. Why TripWise -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Why TripWise</span>
+            <h2 class="section-title">Everything you need for calm, intentional travel</h2>
+          </div>
+          <p class="section-subtitle">Built to eliminate scattered spreadsheets, guesswork hotel pricing, and last-minute itinerary stress.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card card-body card-hover">
+            <div class="nav-brand-icon" style="margin-bottom:16px;"><i data-lucide="calendar-days" style="width:20px;height:20px;"></i></div>
+            <h3>Plan Better</h3>
+            <p style="color:var(--muted-grey);margin:0;">Generate structured morning, afternoon, and evening timelines tailored to your interests and pace.</p>
+          </article>
+          <article class="card card-body card-hover">
+            <div class="nav-brand-icon" style="margin-bottom:16px;"><i data-lucide="wallet" style="width:20px;height:20px;"></i></div>
+            <h3>Save Money</h3>
+            <p style="color:var(--muted-grey);margin:0;">Track stay, food, and activity costs live while discovering lower-cost hotel alternatives.</p>
+          </article>
+          <article class="card card-body card-hover">
+            <div class="nav-brand-icon" style="margin-bottom:16px;"><i data-lucide="compass" style="width:20px;height:20px;"></i></div>
+            <h3>Explore More</h3>
+            <p style="color:var(--muted-grey);margin:0;">Browse curated Indian hill stations, heritage cities, and iconic global escapes on interactive maps.</p>
+          </article>
+          <article class="card card-body card-hover">
+            <div class="nav-brand-icon" style="margin-bottom:16px;"><i data-lucide="smile" style="width:20px;height:20px;"></i></div>
+            <h3>Travel Happier</h3>
+            <p style="color:var(--muted-grey);margin:0;">Share trips with friends, vote on hotels together, and keep your readiness checklist complete.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Popular Destinations -->
+    <section class="section section-ivory">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Curated Escapes</span>
+            <h2 class="section-title">Popular Destinations</h2>
+            <p class="section-subtitle">Explore Bali, Santorini, Switzerland, Tokyo, Kashmir, and Goa — loaded directly from our PostgreSQL catalog (demonstration ratings &amp; budgets).</p>
+          </div>
+          <a href="destinations.html" class="btn btn-outline">
+            View All 13 Destinations <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </a>
+        </div>
+        <div id="popular-destinations-grid" class="grid-3">
+          <div class="skeleton" style="height:360px;"></div>
+          <div class="skeleton" style="height:360px;"></div>
+          <div class="skeleton" style="height:360px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. How It Works -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Simple Workflow</span>
+            <h2 class="section-title">How TripWise Works</h2>
+          </div>
+          <p class="section-subtitle">Go from travel inspiration to a saved, shareable day-by-day plan in five clear steps.</p>
+        </div>
+        <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+          <div class="stat-card">
+            <span class="badge badge-gold" style="margin-bottom:12px;">Step 01</span>
+            <h4>Choose destination</h4>
+            <p style="color:var(--muted-grey);font-size:0.9rem;margin:0;">Filter by budget, interests, and best travel season.</p>
+          </div>
+          <div class="stat-card">
+            <span class="badge badge-gold" style="margin-bottom:12px;">Step 02</span>
+            <h4>Customize your journey</h4>
+            <p style="color:var(--muted-grey);font-size:0.9rem;margin:0;">Generate a rule-based itinerary and edit every stop.</p>
+          </div>
+          <div class="stat-card">
+            <span class="badge badge-gold" style="margin-bottom:12px;">Step 03</span>
+            <h4>Compare accommodation</h4>
+            <p style="color:var(--muted-grey);font-size:0.9rem;margin:0;">Score &amp; compare up to 3 stays side by side.</p>
+          </div>
+          <div class="stat-card">
+            <span class="badge badge-gold" style="margin-bottom:12px;">Step 04</span>
+            <h4>Manage your budget</h4>
+            <p style="color:var(--muted-grey);font-size:0.9rem;margin:0;">Visualize spending live with interactive charts.</p>
+          </div>
+          <div class="stat-card">
+            <span class="badge badge-gold" style="margin-bottom:12px;">Step 05</span>
+            <h4>Enjoy your trip</h4>
+            <p style="color:var(--muted-grey);font-size:0.9rem;margin:0;">Share with friends, vote, and pack via checklist.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Feature Highlights -->
+    <section class="section section-ivory">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Core Modules</span>
+            <h2 class="section-title">Designed for Smart Decisions</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card card-body card-hover" style="display:flex;gap:18px;align-items:flex-start;">
+            <div class="nav-brand-icon" style="flex-shrink:0;"><i data-lucide="route" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h3>Rule-Based Itinerary Generation</h3>
+              <p style="color:var(--muted-grey);">Matches your travel interests, activity pace, attraction hours, and daily budget without repeating places across days.</p>
+              <a href="planner.html" class="btn btn-sm btn-outline">Open Trip Planner</a>
+            </div>
+          </div>
+          <div class="card card-body card-hover" style="display:flex;gap:18px;align-items:flex-start;">
+            <div class="nav-brand-icon" style="flex-shrink:0;"><i data-lucide="building-2" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h3>Explainable Hotel Match Score</h3>
+              <p style="color:var(--muted-grey);">Transparent 0–100 scoring across Budget Fit (40%), Amenities (25%), Rating (20%), and Proximity (15%).</p>
+              <a href="stays.html" class="btn btn-sm btn-outline">Compare Hotels</a>
+            </div>
+          </div>
+          <div class="card card-body card-hover" style="display:flex;gap:18px;align-items:flex-start;">
+            <div class="nav-brand-icon" style="flex-shrink:0;"><i data-lucide="pie-chart" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h3>Live Smart Budget Optimizer</h3>
+              <p style="color:var(--muted-grey);">Instant Chart.js expense breakdowns, per-person math, over-budget warnings, and cheaper stay suggestions.</p>
+              <a href="budget.html" class="btn btn-sm btn-outline">Launch Budget Tool</a>
+            </div>
+          </div>
+          <div class="card card-body card-hover" style="display:flex;gap:18px;align-items:flex-start;">
+            <div class="nav-brand-icon" style="flex-shrink:0;"><i data-lucide="map-pinned" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h3>Interactive Travel Maps</h3>
+              <p style="color:var(--muted-grey);">Explore attractions, hotels, and itinerary route stops on Leaflet maps powered by OpenStreetMap.</p>
+              <a href="destinations.html" class="btn btn-sm btn-outline">Explore Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Call To Action -->
+    <section class="section section-forest" style="text-align:center;">
+      <div class="container">
+        <span class="section-eyebrow">Ready to Depart?</span>
+        <h2 class="section-title" style="max-width:680px;margin:0 auto 16px;">Your next unforgettable journey is one click away.</h2>
+        <p class="section-subtitle" style="margin:0 auto 30px;">Start building a personalized itinerary, compare stays, and track your trip budget in minutes.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="planner.html" class="btn btn-gold btn-lg">Start Planning Free</a>
+          <a href="register.html" class="btn btn-outline-light btn-lg">Create Account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-mount"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/destinations.js"></script>
+</body>
+</html>

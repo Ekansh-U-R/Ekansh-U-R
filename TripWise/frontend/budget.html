@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Budget Optimizer — TripWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header id="navbar-mount"></header>
+
+  <main class="page-main">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Live Financial Clarity</span>
+        <h1>Smart Budget Optimizer</h1>
+        <p>Adjust trip expense categories in real time, monitor per-person costs, spot over-budget alerts, and apply lower-cost hotel swaps.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="budget-layout">
+          <!-- Budget Inputs -->
+          <aside class="card card-body">
+            <h3 style="margin-bottom:14px;">Trip &amp; Expense Inputs</h3>
+
+            <div class="form-group">
+              <label class="form-label" for="bud-trip-select">Load Saved Trip (optional)</label>
+              <select id="bud-trip-select" class="form-control">
+                <option value="">Standalone Budget Sandbox</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bud-destination">Destination (for hotel alternatives)</label>
+              <select id="bud-destination" class="form-control"></select>
+            </div>
+
+            <div class="grid-3" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="bud-total">Total Budget (₹)</label>
+                <input type="number" id="bud-total" class="form-control" min="0" step="500" value="20000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-travellers">Travellers</label>
+                <input type="number" id="bud-travellers" class="form-control" min="1" max="30" value="2" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-days">Days</label>
+                <input type="number" id="bud-days" class="form-control" min="1" max="30" value="4" />
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border-light);margin:10px 0 16px;" />
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="bud-accommodation">Accommodation (₹)</label>
+                <input type="number" id="bud-accommodation" class="form-control budget-input" min="0" step="200" value="7500" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-food">Food &amp; Dining (₹)</label>
+                <input type="number" id="bud-food" class="form-control budget-input" min="0" step="200" value="4200" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-transport">Transport (₹)</label>
+                <input type="number" id="bud-transport" class="form-control budget-input" min="0" step="200" value="3500" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-activities">Activities (₹)</label>
+                <input type="number" id="bud-activities" class="form-control budget-input" min="0" step="100" value="2500" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-shopping">Shopping (₹)</label>
+                <input type="number" id="bud-shopping" class="form-control budget-input" min="0" step="100" value="1500" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bud-misc">Miscellaneous (₹)</label>
+                <input type="number" id="bud-misc" class="form-control budget-input" min="0" step="100" value="800" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bud-contingency">Emergency Contingency (₹)</label>
+              <input type="number" id="bud-contingency" class="form-control budget-input" min="0" step="200" value="1500" />
+            </div>
+
+            <button type="button" id="save-budget-trip-btn" class="btn btn-primary" style="width:100%;display:none;">
+              <i data-lucide="save" style="width:17px;height:17px;"></i> Save Budget to Selected Trip
+            </button>
+          </aside>
+
+          <!-- Live Charts, KPIs & Optimization Suggestions -->
+          <div style="display:flex;flex-direction:column;gap:22px;">
+            <div id="budget-alert-banner" style="display:none;"></div>
+
+            <div class="grid-4" style="grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));">
+              <div class="stat-card">
+                <div class="stat-label">Total Budget</div>
+                <div class="stat-value" id="kpi-total-budget">₹0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Estimated Spending</div>
+                <div class="stat-value" id="kpi-estimated">₹0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Remaining</div>
+                <div class="stat-value" id="kpi-remaining">₹0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Per Person</div>
+                <div class="stat-value" id="kpi-per-person">₹0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Daily Average</div>
+                <div class="stat-value" id="kpi-daily-avg">₹0</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card card-body">
+                <h3 style="margin-bottom:14px;">Expense Distribution</h3>
+                <div style="position:relative;height:280px;">
+                  <canvas id="budget-doughnut-chart"></canvas>
+                </div>
+              </div>
+              <div class="card card-body">
+                <h3 style="margin-bottom:14px;">Daily Spending Projection</h3>
+                <div style="position:relative;height:280px;">
+                  <canvas id="budget-bar-chart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0;">Lower-Cost Stay Alternatives</h3>
+                  <p style="margin:2px 0 0;font-size:0.86rem;color:var(--muted-grey);">Click "Apply Stay Cost" to recalculate your accommodation budget instantly.</p>
+                </div>
+              </div>
+              <div id="budget-alternatives-list" class="grid-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-mount"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>
